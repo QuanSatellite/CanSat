@@ -13,6 +13,7 @@ An end-to-end **airborne LoRa communication relay and barometric telemetry syste
 ## Table of Contents
 
 - [Overview](#overview)
+- [Hardware Gallery](#hardware-gallery)
 - [System Architecture](#system-architecture)
 - [Key Features](#key-features)
 - [Repository Structure](#repository-structure)
@@ -32,6 +33,22 @@ Conventional CanSat payloads transmit sensor telemetry over a single downlink to
 1. **Airborne Relay (`CanSat`)**: Uses a **Raspberry Pi Pico (RP2040)**, **two dedicated SX1278 (Ra-01) LoRa modules** (one fixed to uplink RX at `433.3 MHz`, one fixed to downlink TX at `433.9 MHz`), and a **GY-68 BMP180** barometric pressure/temperature sensor mounted on a custom 2-layer PCB (`CanSat_MainBoard_V1.0`).
 2. **Dual Ground Stations (`GS1` & `GS2`)**: Two identical hardware/software nodes built around an **ESP32 DevKit V1** and an **SX1268 (Ra-01S)** LoRa transceiver operating in **coordinated half-duplex** (`433.9 MHz` RX by default, switching to `433.3 MHz` only during TX), connected via USB serial to laptops running a **Python/Tkinter Ground Station Dashboard**.
 3. **Why "AI-Ready"?**: There is currently no onboard AI inference hardware or model deployed on the RP2040; rather, the system is architected to continuously stream and archive clean, time-aligned flight telemetry (`SEQ`, `UPTIME`, `TEMP_C`, `PRESSURE_PA`, `ALT_M`) alongside per-station link metrics (`RSSI`, `SNR`) into structured CSV datasets for downstream AI/ML flight-phase analysis, anomaly detection, and predictive modeling.
+
+---
+
+## Hardware Gallery
+
+Final assembled hardware for the **CanSat airborne unit** and the **two Ground Stations (GS1 & GS2)**:
+
+| Assembled CanSat Enclosure | CanSat Top Lid (`BMP180` & Power Switch) |
+| :---: | :---: |
+| ![Assembled CanSat cylindrical unit](assets/S1.jpeg) | ![Close-up of CanSat top lid with GY-68 BMP180 and power switch](assets/S3.jpeg) |
+| *Cylindrical CanSat enclosure with top rocker switch, BMP180 sensor mount, and side RF connectors* | *Close-up of the top lid showing the exposed GY-68 BMP180 barometric sensor and main power switch* |
+
+| Complete System Setup (`CanSat` + `GS1` & `GS2`) | Wide View of CanSat & Dual Ground Stations |
+| :---: | :---: |
+| ![Complete hardware setup showing CanSat, Ground Station 1, Ground Station 2, and laptop](assets/S2.jpeg) | ![Wide view of the assembled CanSat and both Ground Station enclosures](assets/S4.jpeg) |
+| *Assembled CanSat alongside both enclosed ESP32 + SX1268 Ground Stations and host laptop* | *Full hardware bench setup with 433 MHz antenna, USB serial interfaces, and Ground Station enclosures* |
 
 ---
 
@@ -102,6 +119,11 @@ flowchart LR
 
 ```text
 .
+├── assets/
+│   ├── S1.jpeg                        # Assembled CanSat cylindrical enclosure
+│   ├── S2.jpeg                        # Complete setup: CanSat + GS1 & GS2 + laptop
+│   ├── S3.jpeg                        # CanSat top lid close-up (BMP180 & power switch)
+│   └── S4.jpeg                        # Wide view of CanSat and both Ground Stations
 ├── Block Diagram/
 │   └── AI-Ready CanSat System Architecture Block Diagram.pdf
 ├── CanSat Flowchart/
